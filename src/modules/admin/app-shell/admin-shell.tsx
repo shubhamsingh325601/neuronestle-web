@@ -7,19 +7,15 @@ import { MobileDrawer } from "./mobile-drawer";
 import { MockDataChip } from "./mock-data-chip";
 import { OverlayPlaceholders } from "./overlay-placeholders";
 import { Sidebar } from "./sidebar";
-import type { NavBadges } from "./sidebar-nav";
 import { Topbar } from "./topbar";
-import { useNavBadges } from "./use-nav-badges";
 
 interface AdminShellProps {
   session: ShellSession;
   mockSources: string[];
-  badges?: NavBadges;
   children: React.ReactNode;
 }
 
-export function AdminShell({ session, mockSources, badges: overrides = {}, children }: AdminShellProps) {
-  const badges = { ...useNavBadges(), ...overrides };
+export function AdminShell({ session, mockSources, children }: AdminShellProps) {
   const hydrateSidebar = useUiStore((s) => s.hydrateSidebar);
   useEffect(() => hydrateSidebar(), [hydrateSidebar]);
 
@@ -31,8 +27,8 @@ export function AdminShell({ session, mockSources, badges: overrides = {}, child
       >
         Skip to content
       </a>
-      <Sidebar badges={badges} />
-      <MobileDrawer badges={badges} />
+      <Sidebar />
+      <MobileDrawer />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar session={session} mockSources={mockSources} />
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8">

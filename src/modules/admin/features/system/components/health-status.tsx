@@ -10,7 +10,7 @@ const STATES: Record<HealthSnapshot["state"], { label: string; tone: BadgeTone; 
     icon: TriangleAlert,
     summary: "The service is running but its database is not responding. Some features will fail until it recovers.",
   },
-  down: { label: "Down", tone: "destructive", icon: XCircle, summary: "The NeuroNest service could not be reached." },
+  down: { label: "Down", tone: "destructive", icon: XCircle, summary: "The NeuroNestle service could not be reached." },
 };
 
 export function healthSummary(state: HealthSnapshot["state"]): string {

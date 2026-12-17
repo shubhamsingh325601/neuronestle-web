@@ -14,9 +14,13 @@ export const ErrorCode = {
   InvalidSetupToken: "INVALID_SETUP_TOKEN",
   ValidationError: "VALIDATION_ERROR",
   EmailAlreadyRegistered: "EMAIL_ALREADY_REGISTERED",
-  ClinicianNotInvited: "CLINICIAN_NOT_INVITED",
-  ClinicianEmailLocked: "CLINICIAN_EMAIL_LOCKED",
   InvalidCallbackUrl: "INVALID_CALLBACK_URL",
+  // Schools (NeuroNestle M1.2/M1.3, docs/plans/0001-admin-app.md M12).
+  SchoolNotFound: "SCHOOL_NOT_FOUND",
+  Forbidden: "FORBIDDEN",
+  RoleNotInvitable: "ROLE_NOT_INVITABLE",
+  RoleMismatch: "ROLE_MISMATCH",
+  AlreadyAMember: "ALREADY_A_MEMBER",
   // Raised by the BFF itself, never by the backend.
   BackendUnreachable: "BACKEND_UNREACHABLE",
   BadResponse: "BAD_BACKEND_RESPONSE",
@@ -120,6 +124,6 @@ export function backendUnreachable(): ApiError {
     status: 503,
     code: ErrorCode.BackendUnreachable,
     title: "Service unavailable",
-    detail: "The NeuroNest service could not be reached.",
+    detail: "The NeuroNestle service could not be reached.",
   });
 }

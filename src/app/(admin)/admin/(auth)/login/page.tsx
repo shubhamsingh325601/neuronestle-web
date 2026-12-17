@@ -3,7 +3,7 @@ import { LOGIN_REASONS, isLoginReason } from "@/modules/admin/auth/login-notices
 import { LoginPage } from "@/modules/admin/auth/login-page";
 import { safeNextPath } from "@/modules/admin/auth/safe-next";
 
-export const metadata: Metadata = { title: "Sign in · NeuroNest Admin" };
+export const metadata: Metadata = { title: "Sign in · NeuroNestle Admin" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);

@@ -4,12 +4,8 @@ import { MOCK_LATENCY_MS, delay } from "./_factory";
 // TEMPORARY sample numbers (plan 0001 §18). Shown only when the data-source flags select mock data for the
 // Dashboard; the MockDataChip is lit whenever that is so.
 let summary: AdminSummary = {
-  invitedClinicians: 3,
-  activeClinicians: 12,
   activeParents: 48,
-  activePlans: 31,
-  childrenWithAssignedClinician: 40,
-  childrenWithoutClinician: 0,
+  deadJobs: 0,
 };
 
 export const mockDashboardApi: DashboardApi = {

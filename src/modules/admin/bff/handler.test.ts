@@ -35,24 +35,8 @@ describe("isAllowed", () => {
     ["GET", "users/me"],
     ["GET", "users/abc-123"],
     ["POST", "users/abc-123/suspend"],
-    ["POST", "clinicians"],
-    ["POST", "experts"],
-    ["PUT", "experts/abc/children"],
-    ["GET", "experts/abc/children"],
-    ["POST", "experts/abc/reset-password"],
-    ["GET", "children/c1/experts"],
-    ["GET", "children/c1/plans"],
-    ["GET", "children/c1/media"],
-    ["GET", "children/c1/call-logs"],
-    ["GET", "plans/p1"],
-    ["GET", "plans/p1/notes"],
-    ["PATCH", "clinicians/abc"],
-    ["DELETE", "children/c1/clinicians/k1"],
+    ["GET", "children/c1"],
     ["GET", "admin/summary"],
-    ["POST", "plan-templates/t1/publish"],
-    ["POST", "plan-templates/t1/archive"],
-    ["GET", "plan-templates/t1"],
-    ["GET", "plan-templates"],
   ])("allows %s %s", (method, path) => expect(isAllowed(method, parts(path))).toBe(true));
 
   it.each([
@@ -61,21 +45,7 @@ describe("isAllowed", () => {
     ["POST", "jobs/run-due"],
     ["POST", "users/me/deactivate"],
     ["POST", "children/c1/media/upload-tickets"],
-    ["POST", "children/c1/plans"], // admin plan writes are post-v1
     ["DELETE", "users/abc"], // allowed path, wrong method
-    ["PUT", "clinicians/abc"],
-    ["POST", "plans/p1/notes"], // plan records are read-only in Admin
-    ["DELETE", "plans/p1"],
-    ["PATCH", "plans/p1"],
-    ["GET", "plans/p1/days/1"],
-    ["DELETE", "children/c1/media/m1"],
-    ["POST", "children/c1/call-logs"],
-    ["PUT", "plan-templates/t1/content"], // editing and cloning templates are not part of Admin yet
-    ["POST", "plan-templates/t1/clone"],
-    ["DELETE", "plan-templates/t1"],
-    ["GET", "plan-templates/t1/publish"],
-    ["POST", "children/c1/experts"], // the child page only reads its experts; changes go through PUT experts/:id/children
-    ["GET", "experts/abc/reset-password"],
     ["GET", "users/abc/suspend"], // wrong method on an action route
     ["GET", "users/../auth/login"], // traversal
     ["GET", "users/.."],
@@ -84,30 +54,6 @@ describe("isAllowed", () => {
     ["GET", ""],
     ["GET", "users/abc/extra"],
   ])("refuses %s %s", (method, path) => expect(isAllowed(method, parts(path))).toBe(false));
-});
-
-// parent-console: impersonation mints a parent token, so it is reachable only while the console flag is on.
-describe("isAllowed: parent test console", () => {
-  it("refuses impersonation while the flag is off", () => {
-    vi.stubEnv("NEXT_PUBLIC_ADMIN_PARENT_CONSOLE", "");
-    expect(isAllowed("POST", parts("users/abc-123/impersonate"))).toBe(false);
-  });
-
-  it("allows exactly POST users/:id/impersonate while the flag is on", () => {
-    vi.stubEnv("NEXT_PUBLIC_ADMIN_PARENT_CONSOLE", "1");
-    expect(isAllowed("POST", parts("users/abc-123/impersonate"))).toBe(true);
-    expect(isAllowed("GET", parts("users/abc-123/impersonate"))).toBe(false);
-    expect(isAllowed("POST", parts("users/abc-123/impersonate/extra"))).toBe(false);
-    expect(isAllowed("POST", parts("users/../impersonate"))).toBe(false);
-    expect(isAllowed("POST", parts("auth/login"))).toBe(false);
-  });
-
-  it("leaves every standing rule unchanged when on", () => {
-    vi.stubEnv("NEXT_PUBLIC_ADMIN_PARENT_CONSOLE", "1");
-    expect(isAllowed("GET", parts("users"))).toBe(true);
-    expect(isAllowed("POST", parts("users/abc/suspend"))).toBe(true);
-    expect(isAllowed("DELETE", parts("users/abc"))).toBe(false);
-  });
 });
 
 describe("handleBackendRequest", () => {
@@ -184,8 +130,8 @@ describe("handleBackendRequest", () => {
 
   it("returns 204 without a body", async () => {
     fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }));
-    const request = req("DELETE", "children/c1/clinicians/k1", { headers: { origin: ORIGIN } });
-    const res = await handleBackendRequest(request, ["children", "c1", "clinicians", "k1"], ctx);
+    const request = req("POST", "users/u1/suspend", { headers: { origin: ORIGIN } });
+    const res = await handleBackendRequest(request, ["users", "u1", "suspend"], ctx);
     expect(res.status).toBe(204);
     expect(await res.text()).toBe("");
   });

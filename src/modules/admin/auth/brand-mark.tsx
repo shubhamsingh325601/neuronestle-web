@@ -8,7 +8,7 @@ export function BrandMark({ className, size = 44 }: { className?: string; size?:
       <span className="overflow-hidden rounded-xl ring-1 ring-border" style={{ width: size, height: size }}>
         <Image
           src="/assets/icons/logo.png"
-          alt="NeuroNest logo"
+          alt="NeuroNestle logo"
           width={size}
           height={size}
           priority
@@ -16,7 +16,7 @@ export function BrandMark({ className, size = 44 }: { className?: string; size?:
         />
       </span>
       <span className="grid leading-tight">
-        <span className="text-base font-semibold tracking-tight">NeuroNest</span>
+        <span className="text-base font-semibold tracking-tight">NeuroNestle</span>
         <span className="text-xs text-current/70">Admin console</span>
       </span>
     </span>

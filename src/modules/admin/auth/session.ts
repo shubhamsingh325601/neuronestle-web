@@ -3,7 +3,7 @@ import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ApiError, ErrorCode, isAccessTokenRejected } from "../lib/api-errors";
-import { fetchMe, type UserProfile } from "./backend-auth";
+import { fetchMe, isConsoleRole, type UserProfile } from "./backend-auth";
 import { readSessionCookies } from "./cookies";
 import { ADMIN_ROUTES } from "../navigation/paths";
 import { NEXT_PATH_HEADER } from "./request-headers";
@@ -40,7 +40,7 @@ export const getSession = cache(async (): Promise<SessionState> => {
     throw error; // backend down / 5xx / throttled: the console error boundary shows it, the session stays.
   }
 
-  if (user.role !== "ADMIN") return { status: "forbidden" };
+  if (!isConsoleRole(user.role)) return { status: "forbidden" };
   if (user.status !== "ACTIVE") return { status: "suspended" };
 
   const window = readTokenWindow(accessToken);

@@ -3,8 +3,8 @@ import { ThemeToggle } from "../theme/theme-toggle";
 import { BrandMark } from "./brand-mark";
 
 const HIGHLIGHTS = [
-  { icon: HeartHandshake, text: "Invite clinicians and shape each child's care team." },
-  { icon: ShieldCheck, text: "Restricted to approved NeuroNest administrators." },
+  { icon: HeartHandshake, text: "Manage schools, families and the children they support." },
+  { icon: ShieldCheck, text: "Restricted to approved NeuroNestle administrators." },
   { icon: Sparkles, text: "Calm, focused tools for the people behind the care." },
 ];
 
@@ -81,7 +81,7 @@ export function AuthLayout({ title, description, children, footer }: AuthLayoutP
             {children}
           </div>
           <p className="mt-6 text-center text-xs text-muted-foreground">
-            {footer ?? "Parents and clinicians use the NeuroNest app. This console is for administrators only."}
+            {footer ?? "Families and school staff use the NeuroNestle app. This console is for administrators only."}
           </p>
         </div>
       </main>

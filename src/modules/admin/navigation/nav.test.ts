@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { BREADCRUMB_ROUTES, buildBreadcrumbRoutes, resolveBreadcrumbs } from "./breadcrumbs/registry";
-import { NAV_GROUPS, buildNavGroups, findActiveLeaf, flattenNav, isNavParent } from "./nav-config";
+import { BREADCRUMB_ROUTES, resolveBreadcrumbs } from "./breadcrumbs/registry";
+import { NAV_GROUPS, findActiveLeaf, flattenNav, isNavParent } from "./nav-config";
 import { ADMIN_BASE, adminPath, isAdminPath, isPathActive } from "./paths";
 
 const consoleDir = fileURLToPath(new URL("../../../app/(admin)/admin/(console)", import.meta.url));
@@ -35,8 +35,8 @@ describe("isPathActive", () => {
   });
 
   it("keeps sibling children distinct", () => {
-    expect(isPathActive("/admin/clinicians", "/admin/clinicians/abc")).toBe(true);
-    expect(isPathActive("/admin/clinicians/abc", "/admin/clinicians")).toBe(false);
+    expect(isPathActive("/admin/children", "/admin/children/abc")).toBe(true);
+    expect(isPathActive("/admin/children/abc", "/admin/children")).toBe(false);
   });
 });
 
@@ -69,9 +69,9 @@ describe("nav config", () => {
 
 describe("resolveBreadcrumbs", () => {
   it("returns the trail from the root, marking the current page", () => {
-    expect(resolveBreadcrumbs("/admin/clinicians")).toEqual([
+    expect(resolveBreadcrumbs("/admin/children")).toEqual([
       { label: "Dashboard", href: "/admin", current: false },
-      { label: "Clinicians", href: "/admin/clinicians", current: true },
+      { label: "Children", href: "/admin/children", current: true },
     ]);
   });
 
@@ -92,49 +92,13 @@ describe("resolveBreadcrumbs", () => {
 
 describe("findActiveLeaf", () => {
   it("picks the most specific leaf", () => {
-    expect(findActiveLeaf("/admin/clinicians")?.id).toBe("clinicians");
-    expect(findActiveLeaf("/admin/clinicians/abc")?.id).toBe("clinicians");
-    expect(findActiveLeaf("/admin/plan-templates/new")?.id).toBe("plan-templates");
+    expect(findActiveLeaf("/admin/children")?.id).toBe("children");
+    expect(findActiveLeaf("/admin/children/abc")?.id).toBe("children");
+    expect(findActiveLeaf("/admin/schools/new")?.id).toBe("schools");
   });
 
   it("returns nothing for paths outside the nav", () => {
     expect(findActiveLeaf("/admin/profile")).toBeUndefined();
     expect(findActiveLeaf("/admin")?.id).toBe("dashboard");
-  });
-});
-
-describe("sidebar badge", () => {
-  it("is declared only on Children, for children without a clinician, with a screen-reader label", () => {
-    const badged = flattenNav().filter((leaf) => leaf.badgeKey);
-    expect(badged.map((leaf) => [leaf.id, leaf.badgeKey, leaf.badgeLabel])).toEqual([
-      ["children", "childrenWithoutClinician", "without a clinician"],
-    ]);
-  });
-});
-
-// parent-console: the temporary Parent test console appears in nav and breadcrumbs only while its flag is on.
-describe("parent test console", () => {
-  it("is absent from the default nav and breadcrumbs (flag off)", () => {
-    expect(flattenNav().some((leaf) => leaf.id === "parent-test")).toBe(false);
-    expect(BREADCRUMB_ROUTES.some((route) => route.pattern === "/admin/parent-test")).toBe(false);
-    expect(resolveBreadcrumbs("/admin/parent-test")).toEqual([]);
-  });
-
-  it("is a live Operations item with a registered breadcrumb and a page when on", () => {
-    const groups = buildNavGroups(true);
-    const leaves = flattenNav(groups);
-    const leaf = leaves.find((l) => l.id === "parent-test");
-    expect(leaf).toMatchObject({ href: "/admin/parent-test", status: "live" });
-    expect(groups.find((g) => g.id === "operations")?.items.map((i) => i.id)).toEqual(["system", "parent-test"]);
-    expect(new Set(leaves.map((l) => l.href)).size).toBe(leaves.length);
-    expect(existsSync(`${consoleDir}/parent-test/page.tsx`)).toBe(true);
-    const routes = buildBreadcrumbRoutes(true);
-    expect(routes.find((r) => r.pattern === leaf?.href)).toMatchObject({ label: "Parent test", parent: "/admin" });
-  });
-
-  it("leaves the other groups untouched", () => {
-    const off = buildNavGroups(false);
-    const on = buildNavGroups(true);
-    expect(on.filter((g) => g.id !== "operations")).toEqual(off.filter((g) => g.id !== "operations"));
   });
 });

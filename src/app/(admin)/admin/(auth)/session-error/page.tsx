@@ -3,7 +3,7 @@ import { AuthLayout } from "@/modules/admin/auth/auth-layout";
 import { safeNextPath } from "@/modules/admin/auth/safe-next";
 import { SessionErrorView } from "@/modules/admin/auth/session-error-view";
 
-export const metadata: Metadata = { title: "Session paused · NeuroNest Admin" };
+export const metadata: Metadata = { title: "Session paused · NeuroNestle Admin" };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);

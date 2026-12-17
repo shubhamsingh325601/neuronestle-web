@@ -75,13 +75,22 @@ describe("loginAction", () => {
 
   it("signs an active admin in: only documented fields, cookies, redirect to a validated next", async () => {
     route({ login: () => Response.json(tokens), me: () => Response.json(profile("ADMIN")) });
-    const { redirect } = await submit({ email: " Admin@NeuroNest.local ", password: "pw", next: "/admin/children" });
+    const { redirect } = await submit({ email: " Admin@NeuroNestle.local ", password: "pw", next: "/admin/children" });
 
     expect(redirect).toBe("/admin/children");
     const [, loginInit] = callsTo("/v1/auth/login")[0];
-    expect(JSON.parse(loginInit.body)).toEqual({ email: "Admin@NeuroNest.local", password: "pw" });
+    expect(JSON.parse(loginInit.body)).toEqual({ email: "Admin@NeuroNestle.local", password: "pw" });
     expect(loginInit.headers["X-Forwarded-For"]).toBeUndefined(); // limits are per identity; the header is ignored
     expect(callsTo("/v1/users/me")[0][1].headers.Authorization).toBe("Bearer at-1");
+    expect(cookieSets.map((c) => c.name)).toEqual([names.access, names.refresh]);
+    expect(callsTo("/v1/auth/logout")).toHaveLength(0);
+  });
+
+  it("signs an active PLATFORM_ADMIN in too (NeuroNestle's successor to ADMIN)", async () => {
+    route({ login: () => Response.json(tokens), me: () => Response.json(profile("PLATFORM_ADMIN")) });
+    const { redirect } = await submit({ email: "lead@neuronestle.local", password: "pw" });
+
+    expect(redirect).toBe("/admin");
     expect(cookieSets.map((c) => c.name)).toEqual([names.access, names.refresh]);
     expect(callsTo("/v1/auth/logout")).toHaveLength(0);
   });
@@ -153,6 +162,6 @@ describe("loginAction", () => {
   it("reports an unreachable backend without leaking details", async () => {
     fetchMock.mockRejectedValue(new TypeError("fetch failed: ECONNREFUSED"));
     const { state } = await submit({ email: "a@b.co", password: "pw" });
-    expect(state?.error).toBe("We could not reach the NeuroNest service. Try again in a moment.");
+    expect(state?.error).toBe("We could not reach the NeuroNestle service. Try again in a moment.");
   });
 });

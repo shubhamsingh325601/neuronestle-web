@@ -1,6 +1,6 @@
 # Design System
 
-Visual language and component conventions for the NeuroNest frontend. Ported from the approved reference (`index_new/`) with 100% design fidelity.
+Visual language and component conventions for the NeuroNestle frontend. Ported from the approved reference (`index_new/`) with 100% design fidelity.
 
 ## Tokens
 

@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ClipboardList, Stethoscope, Users } from "lucide-react";
+import { ArrowRight, Baby, School, Users } from "lucide-react";
 import { ADMIN_ROUTES } from "../../../navigation/paths";
 import { Card, CardContent, CardHeader, CardTitle } from "../../../ui/card";
 
 // Links only (plan 0001 §10). Targets that are still placeholder pages say so themselves when opened.
 const ACTIONS = [
-  { label: "Manage clinicians", href: ADMIN_ROUTES.clinicians, icon: Stethoscope },
   { label: "Browse users", href: ADMIN_ROUTES.users, icon: Users },
-  { label: "Plan templates", href: ADMIN_ROUTES.planTemplates, icon: ClipboardList },
+  { label: "Manage children", href: ADMIN_ROUTES.children, icon: Baby },
+  { label: "Manage schools", href: ADMIN_ROUTES.schools, icon: School },
 ];
 
 export function QuickActions() {

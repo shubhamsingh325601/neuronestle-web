@@ -3,7 +3,20 @@ import { cursorPageSchema, type CursorPage } from "../../../lib/pagination";
 
 // Contract: docs/api-1.json (UserSummaryDto, UserDetailDto, UserStatusResponseDto, ListUsersResponseDto).
 
-export const USER_ROLES = ["PARENT", "CLINICIAN", "EXPERT", "ADMIN"] as const;
+// Legacy NeuroNest roles first, then NeuroNestle's (docs/plans/0001-admin-app.md M12): SENCo-admin,
+// teacher/TA, cover staff, child, practice lead and platform admin (ADMIN's successor).
+export const USER_ROLES = [
+  "PARENT",
+  "CLINICIAN",
+  "EXPERT",
+  "ADMIN",
+  "SENCO_ADMIN",
+  "TEACHER_TA",
+  "COVER_STAFF",
+  "CHILD",
+  "PRACTICE_LEAD",
+  "PLATFORM_ADMIN",
+] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const USER_STATUSES = ["ACTIVE", "INVITED", "SUSPENDED", "DEACTIVATED"] as const;

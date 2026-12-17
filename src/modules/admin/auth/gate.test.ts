@@ -63,7 +63,7 @@ describe("decideGate", () => {
 });
 
 describe("safeNextPath", () => {
-  it.each(["/admin", "/admin/users", "/admin/children/abc?tab=plans", "/admin/plan-templates/new"])("keeps %s", (path) => {
+  it.each(["/admin", "/admin/users", "/admin/children/abc", "/admin/schools/new"])("keeps %s", (path) => {
     expect(safeNextPath(path)).toBe(path);
   });
 

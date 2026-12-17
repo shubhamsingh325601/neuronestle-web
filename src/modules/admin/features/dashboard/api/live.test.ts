@@ -3,14 +3,9 @@ import { ApiError, ErrorCode } from "../../../lib/api-errors";
 import { nextHealthPoll } from "../../system/hooks/use-health";
 import { adminSummarySchema } from "./types";
 
-// The real backend DTO (get-summary), including the `deadJobs` field the UI does not use.
+// The real backend DTO (get-summary).
 const dto = {
-  invitedClinicians: 3,
-  activeClinicians: 5,
   activeParents: 7,
-  activePlans: 0,
-  childrenWithAssignedClinician: 6,
-  childrenWithoutClinician: 2,
   deadJobs: 9,
 };
 
@@ -31,16 +26,15 @@ const json = (status: number, body: unknown, headers: Record<string, string> = {
 
 describe("liveDashboardApi.getSummary", () => {
   it("parses the backend DTO and keeps zero as 0", async () => {
-    const summary = await getSummary(async () => json(200, dto));
-    expect(summary.activePlans).toBe(0);
-    expect(summary.invitedClinicians).toBe(3);
-    expect(summary).not.toHaveProperty("deadJobs");
+    const summary = await getSummary(async () => json(200, { ...dto, activeParents: 0 }));
+    expect(summary.activeParents).toBe(0);
+    expect(summary.deadJobs).toBe(9);
   });
 
-  it("rejects a response without invitedClinicians (an older backend)", async () => {
-    const { invitedClinicians: _omit, ...old } = dto;
+  it("rejects a response without activeParents (an older backend)", async () => {
+    const { activeParents: _omit, ...old } = dto;
     void _omit;
-    await expect(getSummary(async () => json(200, { ...old, pendingClinicianApplications: 1 }))).rejects.toMatchObject({
+    await expect(getSummary(async () => json(200, old))).rejects.toMatchObject({
       code: ErrorCode.BadResponse,
     });
   });
@@ -52,8 +46,8 @@ describe("liveDashboardApi.getSummary", () => {
   });
 
   it("the schema rejects negative or fractional counts", () => {
-    expect(adminSummarySchema.safeParse({ ...dto, activePlans: -1 }).success).toBe(false);
-    expect(adminSummarySchema.safeParse({ ...dto, activePlans: 1.5 }).success).toBe(false);
+    expect(adminSummarySchema.safeParse({ ...dto, deadJobs: -1 }).success).toBe(false);
+    expect(adminSummarySchema.safeParse({ ...dto, deadJobs: 1.5 }).success).toBe(false);
   });
 });
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AuthLayout } from "@/modules/admin/auth/auth-layout";
 import { ForgotPasswordForm } from "@/modules/admin/auth/forgot-password-form";
 
-export const metadata: Metadata = { title: "Forgot password · NeuroNest Admin" };
+export const metadata: Metadata = { title: "Forgot password · NeuroNestle Admin" };
 
 export default function Page() {
   return (

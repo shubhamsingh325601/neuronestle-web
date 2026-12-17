@@ -65,7 +65,7 @@ export const forCliniciansContent = {
     position: "39 Questionnaires & 3 Support Letters (December 2026)",
     quote:
       "“74% of school staff chose in-the-moment strategies as their highest priority. NeuroNestle gives every adult in the classroom what works for that child in under 30 seconds.”",
-    avatar: "/assets/neuronest-avatar.png",
+    avatar: "/assets/neuronestle-avatar.png",
   },
 
   form: {

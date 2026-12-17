@@ -42,6 +42,8 @@ export function UserDetailPage({ id }: { id: string }) {
 
   const user = query.data;
   const childIds = user.role === "PARENT" ? (user.childId ? [user.childId] : []) : user.assignedChildIds;
+  // childId/assignedChildIds are a legacy (pre-NeuroNestle) concept: only these three roles carry them.
+  const hasChildLinkage = user.role === "PARENT" || user.role === "CLINICIAN" || user.role === "EXPERT";
   return (
     <div className="grid gap-6">
       <div>{back}</div>
@@ -66,23 +68,9 @@ export function UserDetailPage({ id }: { id: string }) {
               <dd className="font-medium">{formatDate(user.createdAt)}</dd>
             </div>
           </dl>
-          {user.role === "EXPERT" ? (
-            <p className="mt-4 text-sm">
-              <Link href={`${ADMIN_ROUTES.experts}/${encodeURIComponent(user.id)}`} className="underline underline-offset-4">
-                Open expert profile
-              </Link>
-            </p>
-          ) : null}
-          {user.role === "CLINICIAN" ? (
-            <p className="mt-4 text-sm">
-              <Link href={`${ADMIN_ROUTES.clinicians}/${encodeURIComponent(user.id)}`} className="underline underline-offset-4">
-                Open clinician profile
-              </Link>
-            </p>
-          ) : null}
         </CardContent>
       </Card>
-      {user.role !== "ADMIN" ? (
+      {hasChildLinkage ? (
         <Card className="max-w-3xl">
           <CardHeader>
             <CardTitle>{user.role === "PARENT" ? "Child" : "Assigned children"}</CardTitle>

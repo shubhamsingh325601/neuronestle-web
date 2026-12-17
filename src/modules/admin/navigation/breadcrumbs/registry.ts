@@ -1,4 +1,3 @@
-import { isParentConsoleEnabled } from "../../features/parent-test-console/flag"; // parent-console:
 import { adminPath } from "../paths";
 
 // One registry for every route (plan 0001 §11). Pages never declare their own breadcrumbs.
@@ -11,36 +10,22 @@ interface RouteEntry {
   parent?: string;
 }
 
-const BASE_BREADCRUMB_ROUTES: RouteEntry[] = [
+export const BREADCRUMB_ROUTES: RouteEntry[] = [
   { pattern: adminPath(), label: "Dashboard" },
-  { pattern: adminPath("/clinicians"), label: "Clinicians", parent: adminPath() },
-  { pattern: adminPath("/clinicians/new"), label: "Invite clinician", parent: adminPath("/clinicians") },
-  { pattern: adminPath("/clinicians/:id"), label: "Clinician", parent: adminPath("/clinicians") },
-  { pattern: adminPath("/experts"), label: "Experts", parent: adminPath() },
-  { pattern: adminPath("/experts/new"), label: "Add expert", parent: adminPath("/experts") },
-  { pattern: adminPath("/experts/:id"), label: "Expert", parent: adminPath("/experts") },
   { pattern: adminPath("/users"), label: "Users", parent: adminPath() },
   { pattern: adminPath("/users/:id"), label: "User", parent: adminPath("/users") },
   { pattern: adminPath("/children"), label: "Children", parent: adminPath() },
   { pattern: adminPath("/children/:id"), label: "Child", parent: adminPath("/children") },
-  { pattern: adminPath("/plan-templates"), label: "Plan templates", parent: adminPath() },
-  { pattern: adminPath("/plan-templates/new"), label: "New template", parent: adminPath("/plan-templates") },
-  { pattern: adminPath("/plan-templates/:id"), label: "Template", parent: adminPath("/plan-templates") },
+  { pattern: adminPath("/schools"), label: "Schools", parent: adminPath() },
+  { pattern: adminPath("/schools/new"), label: "New school", parent: adminPath("/schools") },
+  { pattern: adminPath("/schools/:id"), label: "School", parent: adminPath("/schools") },
+  { pattern: adminPath("/schools/:id/invite"), label: "Invite member", parent: adminPath("/schools/:id") },
   { pattern: adminPath("/system"), label: "System", parent: adminPath() },
   { pattern: adminPath("/help"), label: "Help", parent: adminPath() },
   { pattern: adminPath("/settings"), label: "Settings", parent: adminPath() },
   { pattern: adminPath("/profile"), label: "Profile", parent: adminPath() },
   { pattern: adminPath("/login"), label: "Sign in" },
 ];
-
-// parent-console: registered only while the temporary Parent test console is on (plan 0003).
-export function buildBreadcrumbRoutes(parentConsole: boolean): RouteEntry[] {
-  return parentConsole
-    ? [...BASE_BREADCRUMB_ROUTES, { pattern: adminPath("/parent-test"), label: "Parent test", parent: adminPath() }]
-    : BASE_BREADCRUMB_ROUTES;
-}
-
-export const BREADCRUMB_ROUTES: RouteEntry[] = buildBreadcrumbRoutes(isParentConsoleEnabled());
 
 export interface Crumb {
   label: string;

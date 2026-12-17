@@ -37,7 +37,7 @@ describe("navigation results", () => {
   it("cover every sidebar leaf and point at its href", () => {
     const results = navigationResults();
     expect(results.map((r) => r.href)).toEqual(flattenNav().map((l) => l.href));
-    expect(results.find((r) => r.id === "plan-templates")?.keywords).toContain("plan templates");
+    expect(results.find((r) => r.id === "schools")?.keywords).toContain("schools");
   });
 });
 
@@ -45,19 +45,17 @@ describe("actions", () => {
   it("link to admin routes and have unique ids", () => {
     expect(new Set(ACTIONS.map((a) => a.id)).size).toBe(ACTIONS.length);
     const hrefs = ACTIONS.map((a) => a.href);
-    expect(hrefs).toContain(ADMIN_ROUTES.inviteClinician);
-    expect(hrefs).toContain(ADMIN_ROUTES.newExpert);
-    expect(hrefs).toContain(`${ADMIN_ROUTES.planTemplates}/new`);
+    expect(hrefs).toContain(ADMIN_ROUTES.newSchool);
     expect(hrefs.every((href) => href.startsWith("/admin/"))).toBe(true);
   });
 });
 
 describe("runSearch", () => {
   it("groups results by provider in order and drops empty groups", async () => {
-    const groups = await runSearch("expert");
+    const groups = await runSearch("school");
     expect(groups.map((g) => g.providerId)).toEqual(["navigation", "actions"]);
-    expect(groups[0].results.map((r) => r.id)).toEqual(["experts"]);
-    expect(groups[1].results.map((r) => r.id)).toEqual(["add-expert"]);
+    expect(groups[0].results.map((r) => r.id)).toEqual(["schools"]);
+    expect(groups[1].results.map((r) => r.id)).toEqual(["new-school"]);
     expect((await runSearch("system")).map((g) => g.providerId)).toEqual(["navigation"]);
   });
 

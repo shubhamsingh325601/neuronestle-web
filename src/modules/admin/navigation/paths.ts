@@ -10,15 +10,11 @@ export function adminPath(sub = "/"): string {
 
 export const ADMIN_ROUTES = {
   home: adminPath(),
-  clinicians: adminPath("/clinicians"),
-  inviteClinician: adminPath("/clinicians/new"),
-  experts: adminPath("/experts"),
-  newExpert: adminPath("/experts/new"),
   users: adminPath("/users"),
   children: adminPath("/children"),
-  planTemplates: adminPath("/plan-templates"),
+  schools: adminPath("/schools"),
+  newSchool: adminPath("/schools/new"),
   system: adminPath("/system"),
-  parentTest: adminPath("/parent-test"), // parent-console:
   profile: adminPath("/profile"),
   settings: adminPath("/settings"),
   login: adminPath("/login"),

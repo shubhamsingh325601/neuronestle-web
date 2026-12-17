@@ -31,7 +31,7 @@ function describeErrorBase(error: unknown, subject: string): ErrorCopy {
               : "Please wait a moment and try again.",
         };
       case ErrorCode.BackendUnreachable:
-        return { title: "Service unavailable", description: `The NeuroNest service could not be reached, so ${subject} can't be shown.` };
+        return { title: "Service unavailable", description: `The NeuroNestle service could not be reached, so ${subject} can't be shown.` };
       case ErrorCode.BadResponse:
         return { title: `Unable to load ${subject}`, description: "The service returned something unexpected. Try again shortly." };
       case ErrorCode.InsufficientPermissions:

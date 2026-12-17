@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ADMIN_ROUTES } from "../navigation/paths";
 import { ApiError } from "../lib/api-errors";
-import { fetchMe, login, logout } from "./backend-auth";
+import { fetchMe, isConsoleRole, login, logout } from "./backend-auth";
 import { clearSessionCookies, readSessionCookies, writeSessionCookies } from "./cookies";
 import { authFailure } from "./error-messages";
 import type { AuthFormState } from "./form-state";
@@ -53,7 +53,7 @@ export async function loginAction(_previous: AuthFormState, formData: FormData):
 
   try {
     const user = await fetchMe(tokens.accessToken);
-    if (user.role !== "ADMIN") {
+    if (!isConsoleRole(user.role)) {
       await revoke();
       return { status: "error", error: NOT_ADMIN, email };
     }

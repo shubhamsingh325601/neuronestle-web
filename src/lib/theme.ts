@@ -1,5 +1,5 @@
 /**
- * NeuroNest Color Palette & Theme Configuration
+ * NeuroNestle Color Palette & Theme Configuration
  * Extracted from approved brand logo files and visual design reference.
  */
 

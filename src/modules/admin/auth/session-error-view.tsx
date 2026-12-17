@@ -30,7 +30,7 @@ export function SessionErrorView({ reason, retryAfter, next }: SessionErrorViewP
   const message =
     reason === "rate-limited"
       ? rateLimitedMessage(retryAfter)
-      : "We could not reach the NeuroNest service to refresh your session. Your session is still active.";
+      : "We could not reach the NeuroNestle service to refresh your session. Your session is still active.";
 
   return (
     <div className="grid gap-5">

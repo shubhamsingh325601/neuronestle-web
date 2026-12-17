@@ -12,14 +12,14 @@ import { statusLabel } from "../../ui/status-badge";
 import { USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from "./api/types";
 import { UserTable } from "./components/user-table";
 import { useUsersQuery } from "./hooks/use-users";
-import { roleLabel } from "./role-label";
+import { rolePluralLabel } from "./role-label";
 
 const SELECT_CLASS =
   "h-11 rounded-xl border border-input bg-background px-4 text-sm transition-colors disabled:opacity-50";
 
 const TABS: { value: UserRole | ""; label: string }[] = [
   { value: "", label: "All" },
-  ...USER_ROLES.map((role) => ({ value: role, label: `${roleLabel(role)}s` })),
+  ...USER_ROLES.map((role) => ({ value: role, label: rolePluralLabel(role) })),
 ];
 
 export function UsersPage() {
@@ -43,7 +43,7 @@ export function UsersPage() {
 
   return (
     <div className="grid gap-6">
-      <PageHeader title="Users" description="Parents, clinicians, experts and administrators in one directory." />
+      <PageHeader title="Users" description="Every account on the platform, across every role, in one directory." />
 
       <div className="flex flex-wrap items-center gap-3">
         <div role="group" aria-label="Filter by role" className="flex gap-1 rounded-xl border p-1">

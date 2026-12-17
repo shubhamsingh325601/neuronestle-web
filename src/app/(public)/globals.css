@@ -6,7 +6,7 @@
 @source "../../lib";
 
 /* ==========================================================================
-   NeuroNest — Design tokens
+   NeuroNestle — Design tokens
    Extracted from the client's logo files (coral + gold variant) and the
    approved landing-page visual reference. See /plan.md for the full
    rationale behind each value.
@@ -97,7 +97,7 @@
 
 
 /* ==========================================================================
-   NeuroNest — layout & components
+   NeuroNestle — layout & components
    Depends on tokens.css being loaded first for CSS custom properties.
    tokens.css contains ONLY :root custom properties — no selectors — so it
    cannot conflict with any rule here.

@@ -16,13 +16,18 @@ const profileSchema = z.object({
   id: z.string(),
   email: z.string(),
   name: z.string().nullable().optional(),
-  role: z.enum(["PARENT", "CLINICIAN", "ADMIN"]),
+  // PLATFORM_ADMIN is NeuroNestle's successor to ADMIN (docs/plans/0001-admin-app.md M12): both
+  // hold every backend permission, so both may sign in to this console (actions.ts, session.ts).
+  role: z.enum(["PARENT", "CLINICIAN", "ADMIN", "PLATFORM_ADMIN"]),
   status: z.enum(["ACTIVE", "SUSPENDED", "DEACTIVATED", "INVITED"]),
   emailVerifiedAt: z.string().nullable().optional(),
   lastLoginAt: z.string().nullable().optional(),
   createdAt: z.string().optional(),
 });
 export type UserProfile = z.infer<typeof profileSchema>;
+
+/** Either of the two roles that may use this console (see the `role` field comment above). */
+export const isConsoleRole = (role: UserProfile["role"]): boolean => role === "ADMIN" || role === "PLATFORM_ADMIN";
 
 export const login = (email: string, password: string) =>
   createServerApi().post("auth/login", { body: { email, password }, schema: tokensSchema });

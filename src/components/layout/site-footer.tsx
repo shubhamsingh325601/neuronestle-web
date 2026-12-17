@@ -105,7 +105,7 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="footer-col__blurb">{footer.blurb}</p>
-          <ul className="footer-social" aria-label="NeuroNest on social media">
+          <ul className="footer-social" aria-label="NeuroNestle on social media">
             {footer.social.map((soc) => (
               <li key={soc.label}>
                 <a

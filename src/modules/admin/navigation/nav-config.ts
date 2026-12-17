@@ -1,15 +1,11 @@
-import { isParentConsoleEnabled } from "../features/parent-test-console/flag"; // parent-console:
 import { adminPath, isPathActive } from "./paths";
 import {
   Activity,
   Baby,
-  FlaskConical,
-  GraduationCap,
-  ClipboardList,
   LayoutDashboard,
   LifeBuoy,
+  School,
   Settings,
-  Stethoscope,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -17,7 +13,6 @@ import {
 // PERMANENT config (plan 0001 §18). Only each item's `status` is temporary: it flips from "placeholder"
 // to "live" in the milestone that builds the page.
 export type NavStatus = "live" | "placeholder";
-export type NavBadgeKey = "childrenWithoutClinician";
 
 export interface NavLeaf {
   id: string;
@@ -25,9 +20,6 @@ export interface NavLeaf {
   href: string;
   icon: LucideIcon;
   status: NavStatus;
-  badgeKey?: NavBadgeKey;
-  /** Read by screen readers after the count, e.g. "3 without a clinician". */
-  badgeLabel?: string;
 }
 
 export interface NavParent {
@@ -57,11 +49,9 @@ const BASE_NAV_GROUPS: NavGroup[] = [
     label: "Main menu",
     items: [
       { id: "dashboard", label: "Dashboard", href: adminPath(), icon: LayoutDashboard, status: "live" },
-      { id: "clinicians", label: "Clinicians", href: adminPath("/clinicians"), icon: Stethoscope, status: "live" },
-      { id: "experts", label: "Experts", href: adminPath("/experts"), icon: GraduationCap, status: "live" },
       { id: "users", label: "Users", href: adminPath("/users"), icon: Users, status: "live" },
-      { id: "children", label: "Children", href: adminPath("/children"), icon: Baby, status: "live", badgeKey: "childrenWithoutClinician", badgeLabel: "without a clinician" },
-      { id: "plan-templates", label: "Plan templates", href: adminPath("/plan-templates"), icon: ClipboardList, status: "live" },
+      { id: "children", label: "Children", href: adminPath("/children"), icon: Baby, status: "live" },
+      { id: "schools", label: "Schools", href: adminPath("/schools"), icon: School, status: "live" },
     ],
   },
   {
@@ -79,23 +69,7 @@ const BASE_NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-// parent-console: the temporary Parent test console (plan 0003), shown under Operations only while its flag is on.
-const PARENT_CONSOLE_LEAF: NavLeaf = {
-  id: "parent-test",
-  label: "Parent test",
-  href: adminPath("/parent-test"),
-  icon: FlaskConical,
-  status: "live",
-};
-
-export function buildNavGroups(parentConsole: boolean): NavGroup[] {
-  if (!parentConsole) return BASE_NAV_GROUPS;
-  return BASE_NAV_GROUPS.map((group) =>
-    group.id === "operations" ? { ...group, items: [...group.items, PARENT_CONSOLE_LEAF] } : group,
-  );
-}
-
-export const NAV_GROUPS: NavGroup[] = buildNavGroups(isParentConsoleEnabled());
+export const NAV_GROUPS: NavGroup[] = BASE_NAV_GROUPS;
 
 /** Every navigable leaf, in display order. */
 export function flattenNav(groups: NavGroup[] = NAV_GROUPS): NavLeaf[] {

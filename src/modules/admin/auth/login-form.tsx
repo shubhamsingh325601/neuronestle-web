@@ -71,7 +71,7 @@ export function LoginForm({ error, notice, next }: LoginFormProps) {
           name="email"
           type="email"
           autoComplete="username"
-          placeholder="you@neuronest.org"
+          placeholder="you@neuronestle.org"
           defaultValue={state.email}
           autoFocus
         />

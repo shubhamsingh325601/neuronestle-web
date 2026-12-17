@@ -1,6 +1,6 @@
 # Architecture
 
-> How the NeuroNest frontend is organised. Rules for writing code are in [conventions.md](conventions.md).
+> How the NeuroNestle frontend is organised. Rules for writing code are in [conventions.md](conventions.md).
 
 ## Design decisions
 

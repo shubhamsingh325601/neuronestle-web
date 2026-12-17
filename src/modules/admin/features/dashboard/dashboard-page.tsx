@@ -9,7 +9,7 @@ import { SummaryCards } from "./components/summary-cards";
 export function DashboardPage() {
   return (
     <div className="grid gap-6">
-      <PageHeader title="Welcome back" description="Here is what needs your attention across NeuroNest." />
+      <PageHeader title="Welcome back" description="Here is what needs your attention across NeuroNestle." />
       <SummaryCards />
       <div className="grid gap-4 lg:grid-cols-3">
         <SystemStatusCard />

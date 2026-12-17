@@ -202,6 +202,53 @@ A new `EXPERT` role. **Admin creates the account directly with an email and pass
 - [ ] Write `docs/admin.md` (runbook) and update AGENTS.md routing table
 - [ ] Production checklist: env vars, `APP_WEB_URL` for reset links (no second domain: Admin is at `/admin`, decision 2026-10-05)
 
+### M12 — NeuroNestle: PLATFORM_ADMIN sign-in, new roles, Schools (decided 2026-12-17; built after M9)
+
+The product itself is pivoting from NeuroNest (2 apps + AI) to NeuroNestle (1 unified role-based app, no
+AI) — see the sibling repo's `NEURONESTLE_PLAN.md`. That plan's M1.2 lists "Admin dashboard — rebrand +
+role management UI" as in-scope for M1; this milestone is that slice, scoped to what the backend already
+supports (`school:*`, `school-member:*`, `child:manage:school` permissions — docs/rbac.md "NeuroNestle
+schools and school membership"). A full rebrand of marketing copy, and the rest of the role×feature matrix
+(quick logs, goals, Compass, reports, ...) are **out of scope** here: they belong to the backend's own M2/M3
+and, on this side, to whichever later milestone builds each screen.
+
+- [x] **Sign-in:** `PLATFORM_ADMIN` is NeuroNestle's successor to `ADMIN` (same `[...PERMISSIONS]` spread
+  on the backend) and must be able to use this console exactly like `ADMIN`. Added `isConsoleRole()`
+  (`auth/backend-auth.ts`) and used it in both `actions.ts` (login) and `session.ts` (`requireAdmin`),
+  instead of a bare `role !== "ADMIN"` check in each. The legacy roles' zod enum there also gained
+  `"PLATFORM_ADMIN"` (`EXPERT` deliberately not added: experts don't sign in to this console).
+- [x] **Users directory:** `USER_ROLES` / `role-label.ts` gained the six NeuroNestle roles (SENCo-admin,
+  teacher/TA, cover staff, child, practice lead, platform admin); the role tabs on `/users` fall out of
+  that list for free. Fixed a bug this surfaced: the "Assigned children" card on `/users/[id]` was gated
+  on `role !== "ADMIN"`, which would have shown a bogus "no children assigned" card for every new role too
+  — `childId`/`assignedChildIds` are a legacy PARENT/CLINICIAN/EXPERT concept, so the card is now gated on
+  exactly those three.
+- [x] **Schools feature** (`features/schools/`, nav item between Plan templates and System): mirrors the
+  Clinicians slice's shape (list + invite-by-email with the same INVITED/account-setup-email flow and the
+  same `EMAIL_ALREADY_REGISTERED` handling) rather than the cursor-paginated list shape everything else
+  uses — `GET /schools` and `GET /schools/{id}/members` are both plain arrays (no pagination), same
+  reasoning as a child's care team.
+  - `/schools`: list + "New school" (`POST /schools`, `school:manage`).
+  - `/schools/new`: create form (name only).
+  - `/schools/{id}`: staff roster (`GET /schools/{id}/members`, `school-member:read`) + "Invite staff".
+    **No `GET /schools/{id}` exists**, so the row is read off the same `GET /schools` list the index page
+    already caches (`useSchoolsQuery` + `.find(id)`) rather than a dedicated detail fetch — an accepted
+    gap, not an oversight; a 404-shaped "School not found" state covers an id missing from that list.
+  - `/schools/{id}/invite`: invite form (name, email, role — `SENCO_ADMIN` / `TEACHER_TA` / `COVER_STAFF`
+    / `PRACTICE_LEAD` only; `CHILD` is school-scoped too but has no account/login flow yet, so it is not
+    offered) against the backend's new `POST /schools/{id}/members/invite` (built in this same change,
+    `neuronest-backend` `src/modules/schools/features/invite-school-member/`): an unknown email is
+    created `INVITED` and emailed a setup link (the same `InvitationService` clinicians/experts use, moved
+    from `clinicians/shared` to `auth/shared` since it was already role-agnostic); an email that already
+    has a matching-role account is attached immediately with no email, which is also how a Practice Lead
+    picks up a second school.
+  - No resend-invite, no remove-member, no edit: the backend doesn't have those routes for schools yet
+    (same "backend gaps are acceptable for V1" stance as Clinicians/Experts before their later milestones).
+  - Mock source added (`mocks/admin/schools.ts`, feature key `"schools"` in `config/data-source.ts`).
+- [ ] Verify against a running backend: read from the backend repo and unit-tested at the adapter only
+  (`features/schools/api/live.test.ts`), same unverified-live status Experts and Plan templates shipped
+  with before their own live check.
+
 ## Contract check — 2026-10-04 (OpenAPI snapshot + backend repo)
 
 The backend owner supplied `api-1.json` (OpenAPI 3.0, `/v1`). The sibling repo (`../neuro-nest-backend`, uncommitted Phase 10 work) is **ahead** of that snapshot; where they differ the repo is noted separately. The backend is still changing, so treat every item as provisional until released.

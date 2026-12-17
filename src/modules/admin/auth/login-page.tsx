@@ -10,7 +10,7 @@ interface LoginPageProps {
 
 export function LoginPage({ error, notice, next }: LoginPageProps) {
   return (
-    <AuthLayout title="Welcome back" description="Sign in to the NeuroNest admin console.">
+    <AuthLayout title="Welcome back" description="Sign in to the NeuroNestle admin console.">
       <LoginForm error={error} notice={notice} next={next} />
     </AuthLayout>
   );

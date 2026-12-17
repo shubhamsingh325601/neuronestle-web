@@ -11,7 +11,7 @@ import { useMeId, useUserStatus } from "../hooks/use-users";
 function failure(error: unknown): string {
   if (isApiError(error)) {
     if (error.code === ErrorCode.RateLimited) return "Too many requests. Wait a moment and try again.";
-    if (error.code === ErrorCode.BackendUnreachable) return "The NeuroNest service could not be reached. Try again shortly.";
+    if (error.code === ErrorCode.BackendUnreachable) return "The NeuroNestle service could not be reached. Try again shortly.";
     if (error.code === ErrorCode.InsufficientPermissions) return "Your account is not allowed to do this.";
     if (error.status === 409 || error.status === 400) return error.detail ?? "That change is not allowed for this account.";
   }

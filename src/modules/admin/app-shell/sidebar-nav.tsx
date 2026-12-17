@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Collapsible } from "radix-ui";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { NAV_GROUPS, findActiveLeaf, isNavParent, type NavBadgeKey, type NavLeaf, type NavParent } from "../navigation/nav-config";
+import { NAV_GROUPS, findActiveLeaf, isNavParent, type NavLeaf, type NavParent } from "../navigation/nav-config";
 import { isPathActive } from "../navigation/paths";
 import { useAdminPathname } from "../navigation/use-admin-pathname";
 import { useUiStore } from "../state/ui-store";
@@ -19,7 +19,6 @@ import {
 } from "../ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
-export type NavBadges = Partial<Record<NavBadgeKey, number>>;
 type Variant = "desktop" | "drawer";
 
 const NARROW_QUERY = "(max-width: 1023px)";
@@ -47,21 +46,6 @@ const itemActive = "bg-sidebar-accent text-sidebar-accent-foreground";
 const activeBar =
   "before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-primary before:content-['']";
 
-function Badge({ count, variant, label = "pending" }: { count?: number; variant: Variant; label?: string }) {
-  if (!count) return null;
-  return (
-    <span
-      className={cn(
-        "ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground",
-        hideWhenIconOnly(variant),
-      )}
-    >
-      <span className="sr-only">{count} {label} </span>
-      <span aria-hidden="true">{count > 99 ? "99+" : count}</span>
-    </span>
-  );
-}
-
 function WithTooltip({ label, show, children }: { label: string; show: boolean; children: React.ReactElement }) {
   return (
     <Tooltip open={show ? undefined : false}>
@@ -74,13 +58,11 @@ function WithTooltip({ label, show, children }: { label: string; show: boolean; 
 function NavLink({
   item,
   variant,
-  badges,
   onNavigate,
   nested = false,
 }: {
   item: NavLeaf;
   variant: Variant;
-  badges: NavBadges;
   onNavigate?: () => void;
   nested?: boolean;
 }) {
@@ -88,7 +70,6 @@ function NavLink({
   const iconOnly = useIconOnly(variant);
   const active = findActiveLeaf(pathname)?.id === item.id;
   const Icon = item.icon;
-  const count = item.badgeKey ? badges[item.badgeKey] : undefined;
 
   return (
     <WithTooltip label={item.label} show={iconOnly}>
@@ -101,7 +82,6 @@ function NavLink({
       >
         <Icon className="size-[18px] shrink-0" aria-hidden="true" />
         <span className={cn("truncate", hideWhenIconOnly(variant))}>{item.label}</span>
-        <Badge count={count} variant={variant} label={item.badgeLabel} />
       </Link>
     </WithTooltip>
   );
@@ -110,12 +90,10 @@ function NavLink({
 function NavParentItem({
   item,
   variant,
-  badges,
   onNavigate,
 }: {
   item: NavParent;
   variant: Variant;
-  badges: NavBadges;
   onNavigate?: () => void;
 }) {
   const pathname = useAdminPathname();
@@ -123,7 +101,6 @@ function NavParentItem({
   const active = isPathActive(item.prefix, pathname);
   const [open, setOpen] = useState(active);
   const Icon = item.icon;
-  const total = item.children.reduce((sum, child) => sum + (child.badgeKey ? (badges[child.badgeKey] ?? 0) : 0), 0);
 
   // Auto-open when navigating into the section (state adjusted during render, not in an effect).
   const [wasActive, setWasActive] = useState(active);
@@ -141,24 +118,19 @@ function NavParentItem({
           <DropdownMenuTrigger asChild>
             <button type="button" data-nav-item className={triggerClasses} aria-label={item.label}>
               <Icon className="size-[18px] shrink-0" aria-hidden="true" />
-              {total ? <span aria-hidden="true" className="absolute right-2 top-2 size-2 rounded-full bg-primary" /> : null}
             </button>
           </DropdownMenuTrigger>
         </WithTooltip>
         <DropdownMenuContent side="right" align="start" sideOffset={10}>
           <DropdownMenuLabel>{item.label}</DropdownMenuLabel>
           <DropdownMenuSeparator />
-          {item.children.map((child) => {
-            const count = child.badgeKey ? badges[child.badgeKey] : undefined;
-            return (
-              <DropdownMenuItem key={child.id} asChild>
-                <Link href={child.href} onClick={onNavigate} aria-current={isPathActive(child.href, pathname) ? "page" : undefined}>
-                  {child.label}
-                  {count ? <span className="ml-auto rounded-full bg-primary px-1.5 text-xs text-primary-foreground">{count}</span> : null}
-                </Link>
-              </DropdownMenuItem>
-            );
-          })}
+          {item.children.map((child) => (
+            <DropdownMenuItem key={child.id} asChild>
+              <Link href={child.href} onClick={onNavigate} aria-current={isPathActive(child.href, pathname) ? "page" : undefined}>
+                {child.label}
+              </Link>
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
     );
@@ -170,14 +142,8 @@ function NavParentItem({
         <button type="button" data-nav-item className={triggerClasses}>
           <Icon className="size-[18px] shrink-0" aria-hidden="true" />
           <span className={cn("truncate", hideWhenIconOnly(variant))}>{item.label}</span>
-          {total && !open ? <Badge count={total} variant={variant} /> : null}
           <ChevronDown
-            className={cn(
-              "ml-auto size-4 shrink-0 transition-transform",
-              open && "rotate-180",
-              total && !open && "ml-1",
-              hideWhenIconOnly(variant),
-            )}
+            className={cn("ml-auto size-4 shrink-0 transition-transform", open && "rotate-180", hideWhenIconOnly(variant))}
             aria-hidden="true"
           />
         </button>
@@ -186,7 +152,7 @@ function NavParentItem({
         <ul className="ml-[1.35rem] mt-1 grid gap-1 border-l border-sidebar-border pl-3">
           {item.children.map((child) => (
             <li key={child.id}>
-              <NavLink item={child} variant={variant} badges={badges} onNavigate={onNavigate} nested />
+              <NavLink item={child} variant={variant} onNavigate={onNavigate} nested />
             </li>
           ))}
         </ul>
@@ -197,11 +163,9 @@ function NavParentItem({
 
 export function SidebarNav({
   variant,
-  badges = {},
   onNavigate,
 }: {
   variant: Variant;
-  badges?: NavBadges;
   onNavigate?: () => void;
 }) {
   // Arrow keys move between nav items (plan 0001 §27); Home / End jump to the ends.
@@ -232,9 +196,9 @@ export function SidebarNav({
             {group.items.map((item) => (
               <li key={item.id}>
                 {isNavParent(item) ? (
-                  <NavParentItem item={item} variant={variant} badges={badges} onNavigate={onNavigate} />
+                  <NavParentItem item={item} variant={variant} onNavigate={onNavigate} />
                 ) : (
-                  <NavLink item={item} variant={variant} badges={badges} onNavigate={onNavigate} />
+                  <NavLink item={item} variant={variant} onNavigate={onNavigate} />
                 )}
               </li>
             ))}

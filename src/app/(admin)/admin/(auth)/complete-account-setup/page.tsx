@@ -6,13 +6,13 @@ import { completeAccountSetupAction } from "@/modules/admin/auth/recovery-action
 import { SetPasswordForm } from "@/modules/admin/auth/set-password-form";
 
 // The one-time token is in the URL: never leak it through the Referer header.
-export const metadata: Metadata = { title: "Set up your account · NeuroNest Admin", referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Set up your account · NeuroNestle Admin", referrer: "no-referrer" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
   const { token } = await searchParams;
   const value = Array.isArray(token) ? token[0] : token;
   return (
-    <AuthLayout title="Set up your account" description="Choose a password to finish setting up your NeuroNest account.">
+    <AuthLayout title="Set up your account" description="Choose a password to finish setting up your NeuroNestle account.">
       {value ? (
         <SetPasswordForm action={completeAccountSetupAction} token={value} submitLabel="Set password" pendingLabel="Saving…" />
       ) : (

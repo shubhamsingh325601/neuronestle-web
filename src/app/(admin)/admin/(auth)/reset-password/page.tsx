@@ -6,7 +6,7 @@ import { resetPasswordAction } from "@/modules/admin/auth/recovery-actions";
 import { SetPasswordForm } from "@/modules/admin/auth/set-password-form";
 
 // The one-time token is in the URL: never leak it through the Referer header.
-export const metadata: Metadata = { title: "Choose a new password · NeuroNest Admin", referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Choose a new password · NeuroNestle Admin", referrer: "no-referrer" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
   const { token } = await searchParams;

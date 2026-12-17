@@ -3,8 +3,8 @@ import { navigationProvider } from "./providers/navigation";
 import type { SearchGroup, SearchProvider } from "./types";
 
 /**
- * Providers in display order. Navigation and actions only: the backend has no search route, and the per-entity
- * `q` filter on /clinicians and /experts is not a global search. An entity provider is added here when one exists.
+ * Providers in display order. Navigation and actions only: the backend has no global search route. An entity
+ * provider is added here when one exists.
  */
 export const SEARCH_PROVIDERS: readonly SearchProvider[] = [navigationProvider, actionsProvider];
 

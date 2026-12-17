@@ -29,7 +29,7 @@ export function describeAuthError(error: ApiError, flow: "login" | "forgot" | "r
     case ErrorCode.InvalidResetToken:
       return INVALID_RESET_LINK;
     case ErrorCode.InvalidCallbackUrl:
-      return "This site address is not allowed by the NeuroNest service. Ask the team to add it to the allowed origins.";
+      return "This site address is not allowed by the NeuroNestle service. Ask the team to add it to the allowed origins.";
     case ErrorCode.InvalidSetupToken:
       return INVALID_SETUP_LINK;
     case ErrorCode.ValidationError:
@@ -38,7 +38,7 @@ export function describeAuthError(error: ApiError, flow: "login" | "forgot" | "r
       if (flow === "setup" && error.errors.some((message) => message.startsWith("token"))) return INVALID_SETUP_LINK;
       return error.errors[0] ?? "Check the details you entered and try again.";
     case ErrorCode.BackendUnreachable:
-      return "We could not reach the NeuroNest service. Try again in a moment.";
+      return "We could not reach the NeuroNestle service. Try again in a moment.";
     default:
       return flow === "login" ? "We could not sign you in. Try again." : "Something went wrong. Try again.";
   }

@@ -29,7 +29,7 @@ export function ForgotPasswordForm() {
     <form action={formAction} noValidate className="grid gap-5">
       {state.error ? <FormAlert tone="error">{state.error}</FormAlert> : null}
       <Field label="Email" error={state.fieldErrors?.email}>
-        <Input name="email" type="email" autoComplete="username" placeholder="you@neuronest.org" defaultValue={state.email} autoFocus />
+        <Input name="email" type="email" autoComplete="username" placeholder="you@neuronestle.org" defaultValue={state.email} autoFocus />
       </Field>
       <SubmitButton label="Send reset link" pendingLabel="Sending…" pending={pending} retryUntil={state.retryUntil} className="w-full" />
       <Link href={ADMIN_ROUTES.login} className="rounded-sm text-center text-sm font-medium text-primary underline-offset-4 hover:underline">
