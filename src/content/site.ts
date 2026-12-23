@@ -44,6 +44,7 @@ export const siteConfig = {
       { label: "Privacy & Children's Code", href: "/privacy" },
       { label: "Practice Standards", href: "/for-clinicians" },
       { label: "Help & FAQ", href: "/faq" },
+      { label: "Account & Data Deletion", href: "/account-deletion" },
       { label: "Contact Us", href: "mailto:hello@neuronestle.co.uk" },
     ],
     social: [
