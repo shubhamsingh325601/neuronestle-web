@@ -3,8 +3,8 @@ export const siteConfig = {
     title: "NeuroNestle — Days, not years: from first concern to support in place",
     description:
       "NeuroNestle helps UK schools and families support neurodivergent children from the first day an adult is concerned, without waiting for a diagnosis.",
-    url: "https://neuronestle.co.uk",
-    ogImage: "https://neuronestle.co.uk/assets/footer-img.jpg",
+    url: "https://neuronest-frontend-0m87.onrender.com",
+    ogImage: "https://neuronest-frontend-0m87.onrender.com/assets/footer-img.jpg",
   },
 
   brand: {

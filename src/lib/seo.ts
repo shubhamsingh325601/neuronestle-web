@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://neuronestle.co.uk";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://neuronest-frontend-0m87.onrender.com";
 export const SITE_NAME = "NeuroNestle";
 export const DEFAULT_TITLE =
   "NeuroNestle — Days, not years: from first concern to support in place";
