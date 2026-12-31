@@ -1,4 +1,4 @@
-import { Lora, Caveat, Inter } from "next/font/google";
+import { Lora, Inter } from "next/font/google";
 import { createMetadata } from "@/lib/seo";
 import { OrganizationJsonLd } from "@/components/seo/json-ld";
 import { SplashScreen } from "@/components/layout/splash-screen";
@@ -7,13 +7,6 @@ import "./globals.css";
 const lora = Lora({
   variable: "--font-lora",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -33,7 +26,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${lora.variable} ${caveat.variable} ${inter.variable}`}
+      className={`${lora.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
       <head>

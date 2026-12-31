@@ -51,7 +51,7 @@
 
   /* ---- Typography ---- */
   --font-serif: var(--font-lora), "Lora", "Playfair Display", Georgia, serif;
-  --font-script: var(--font-caveat), "Caveat", "Give You Glory", cursive;
+  --font-script: "Caveat", "Give You Glory", cursive;
   --font-sans: var(--font-inter), "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
