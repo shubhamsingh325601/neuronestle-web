@@ -124,7 +124,7 @@ describe("loginAction", () => {
     expect(state?.status).toBe("error");
     expect(callsTo("/v1/auth/logout")).toHaveLength(1);
     expect(cookieSets).toHaveLength(0);
-  });
+  }, 10_000);
 
   it("treats INVALID_CREDENTIALS as a form error with the email kept, never a session event", async () => {
     route({ login: () => problem(401, "INVALID_CREDENTIALS") });
@@ -163,5 +163,32 @@ describe("loginAction", () => {
     fetchMock.mockRejectedValue(new TypeError("fetch failed: ECONNREFUSED"));
     const { state } = await submit({ email: "a@b.co", password: "pw" });
     expect(state?.error).toBe("We could not reach the NeuroNestle service. Try again in a moment.");
-  });
+  }, 10_000);
+
+  it("retries a transient 500 from /auth/login (free-tier cold start) and signs in on the next attempt", async () => {
+    let attempts = 0;
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url.endsWith("/v1/auth/login")) return ++attempts === 1 ? problem(500, "INTERNAL_ERROR") : Response.json(tokens);
+      if (url.endsWith("/v1/users/me")) return Response.json(profile("PLATFORM_ADMIN"));
+      throw new Error(`unexpected ${url}`);
+    });
+    const { redirect } = await submit({ email: "a@b.co", password: "pw" });
+    expect(redirect).toBe("/admin");
+    expect(callsTo("/v1/auth/login")).toHaveLength(2);
+  }, 10_000);
+
+  it("retries a transient failure from /users/me and still signs in", async () => {
+    let attempts = 0;
+    route({ login: () => Response.json(tokens), me: () => ++attempts === 1 ? problem(503, "BACKEND_UNREACHABLE") : Response.json(profile("ADMIN")) });
+    const { redirect } = await submit({ email: "a@b.co", password: "pw" });
+    expect(redirect).toBe("/admin");
+    expect(callsTo("/v1/users/me")).toHaveLength(2);
+  }, 10_000);
+
+  it("gives up after repeated 500s from /auth/login and reports a normal failure", async () => {
+    route({ login: () => problem(500, "INTERNAL_ERROR") });
+    const { state } = await submit({ email: "a@b.co", password: "pw" });
+    expect(state?.status).toBe("error");
+    expect(callsTo("/v1/auth/login").length).toBeGreaterThan(1);
+  }, 10_000);
 });

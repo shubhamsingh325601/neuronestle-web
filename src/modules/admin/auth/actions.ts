@@ -16,6 +16,29 @@ function logAuthFailure(error: ApiError) {
   console.error(`[admin-auth] login failed: status=${error.status} code=${error.code} requestId=${error.requestId ?? "-"}`);
 }
 
+/**
+ * The backend runs on a free Render instance that sleeps after idle periods, so the first request or two
+ * after a wake-up (or a deploy restart) can bounce with a 5xx/BACKEND_UNREACHABLE before it settles. Retry
+ * those transparently instead of failing the user's login — never retry a real 4xx (bad credentials, etc.).
+ */
+const TRANSIENT_RETRY_DELAYS_MS = [800, 1600];
+
+function isTransientFailure(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.status >= 500;
+}
+
+async function withTransientRetry<T>(fn: () => Promise<T>): Promise<T> {
+  for (const delay of TRANSIENT_RETRY_DELAYS_MS) {
+    try {
+      return await fn();
+    } catch (error) {
+      if (!isTransientFailure(error)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  return fn();
+}
+
 const NOT_ADMIN = "This account does not have admin access.";
 const NOT_ACTIVE = "This account is not active. Contact another administrator.";
 
@@ -33,7 +56,7 @@ export async function loginAction(_previous: AuthFormState, formData: FormData):
 
   let tokens;
   try {
-    tokens = await login(parsed.data.email, parsed.data.password);
+    tokens = await withTransientRetry(() => login(parsed.data.email, parsed.data.password));
   } catch (error) {
     if (error instanceof ApiError) {
       logAuthFailure(error);
@@ -52,7 +75,7 @@ export async function loginAction(_previous: AuthFormState, formData: FormData):
   };
 
   try {
-    const user = await fetchMe(tokens.accessToken);
+    const user = await withTransientRetry(() => fetchMe(tokens.accessToken));
     if (!isConsoleRole(user.role)) {
       await revoke();
       return { status: "error", error: NOT_ADMIN, email };
