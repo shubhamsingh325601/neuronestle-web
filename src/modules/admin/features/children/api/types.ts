@@ -5,7 +5,10 @@ import { cursorPageSchema, type CursorPage } from "../../../lib/pagination";
 
 export const childSchema = z.object({
   id: z.string(),
-  parentId: z.string(),
+  // Null for a school-created child (NeuroNestle schools): no parent account is linked yet, only a
+  // school-staff-managed profile (CreateSchoolChildService). `schoolId` is the other side of that.
+  parentId: z.string().nullable(),
+  schoolId: z.string().nullable(),
   name: z.string(),
   dateOfBirth: z.string(),
   preferredName: z.string().nullable(),

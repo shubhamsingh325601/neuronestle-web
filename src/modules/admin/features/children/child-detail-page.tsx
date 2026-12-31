@@ -12,6 +12,7 @@ import { Button } from "../../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../../ui/card";
 import { formatAge } from "./age";
 import { ParentLink } from "./components/parent-link";
+import { SchoolLink } from "./components/school-link";
 import { useChildQuery } from "./hooks/use-children";
 
 export function ChildDetailPage({ id }: { id: string }) {
@@ -45,6 +46,7 @@ export function ChildDetailPage({ id }: { id: string }) {
     ["Age", formatAge(child.dateOfBirth)],
     ["Date of birth", formatDate(child.dateOfBirth)],
     ["Parent", <ParentLink key="parent" parentId={child.parentId} />],
+    ["School", <SchoolLink key="school" schoolId={child.schoolId} />],
     ["Preferred name", child.preferredName ?? "—"],
     ["Gender", child.gender ?? "—"],
     ["Primary language", child.primaryLanguage ?? "—"],
